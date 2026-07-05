@@ -1,0 +1,4 @@
+101,ramesh,ramesh@123,dog,true
+stu103,karthik,karthik@123,dog,true
+stu102,suresh,suresh@123,dog,true
+stu101,ramesh,Ramesh@123,dog,true

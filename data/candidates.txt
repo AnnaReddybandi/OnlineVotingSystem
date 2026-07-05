@@ -1,0 +1,4 @@
+101,ramesh,tdp,1
+1001,Rajashekar,ysr,1
+1002,Chandrababu,tdp,0
+1003,Pk,jsp,2

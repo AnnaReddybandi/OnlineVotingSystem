@@ -1,0 +1,210 @@
+# ??? Online Voting System
+
+A Java console application for managing college elections with secure student authentication, candidate management, voting controls, and result reporting.
+
+---
+
+## ?? Table of Contents
+
+- [Overview](#overview)
+- [Requirements Covered](#requirements-covered)
+- [Features](#features)
+- [Data Structures](#data-structures)
+- [Project Structure](#project-structure)
+- [File Persistence](#file-persistence)
+- [Installation & Setup](#installation--setup)
+- [How to Use](#how-to-use)
+- [Business Rules](#business-rules)
+- [Default Credentials](#default-credentials)
+- [Notes](#notes)
+
+---
+
+## ?? Overview
+
+This project implements an online voting system for college-level elections. It supports student registration, login, secure voting, candidate management, and administrative result display. The application stores data in text files so election records persist across runs.
+
+---
+
+## ? Requirements Covered
+
+- Student registration, login, profile viewing, password change
+- Forgot password flow using a security question
+- Candidate add/update/delete/display/search
+- Voting with duplicate vote prevention
+- Voting status check for current logged-in student
+- Admin login and election result display
+- File-based persistence for students, candidates, votes, and admin credentials
+- Load previous election data at startup
+
+---
+
+## ?? Features
+
+### ????? Student Module
+- Register with student ID, name, password, security question, and answer
+- Login and logout
+- View student profile
+- Change password with validation
+- Forgot password using security question
+
+### ????? Candidate Module
+- Add candidate
+- Update candidate details
+- Delete candidate
+- Display all candidates
+- Search candidate by name
+
+### ??? Voting Module
+- Cast vote for a candidate
+- Prevent duplicate voting by student
+- Check voting status for current student
+- Save vote history
+
+### ?? Admin Module
+- Login with stored admin credentials
+- View candidate list and vote totals
+- Display winner and runner-up
+
+---
+
+## ?? Data Structures
+
+The application uses the following in-memory collections:
+
+- `HashMap<String, Student> students`
+- `HashMap<Integer, Candidate> candidates`
+- `HashMap<String, Boolean> votingStatus`
+- `ArrayList<Vote> voteHistory`
+
+---
+
+## ?? Project Structure
+
+```
+OnlineVotingSystems/
++-- src/
+¦   +-- com/vote/
+¦       +-- Main/
+¦       ¦   +-- Main.java
+¦       +-- model/
+¦       ¦   +-- Candidate.java
+¦       ¦   +-- Student.java
+¦       ¦   +-- Vote.java
+¦       +-- service/
+¦       ¦   +-- AdminService.java
+¦       ¦   +-- CandidateService.java
+¦       ¦   +-- StudentService.java
+¦       ¦   +-- VotingService.java
+¦       +-- util/
+¦           +-- FileUtil.java
+¦           +-- Session.java
+¦           +-- SetupUtil.java
+¦           +-- ValidationUtil.java
++-- data/
+¦   +-- admin.txt
+¦   +-- candidates.txt
+¦   +-- students.txt
+¦   +-- votes.txt
++-- bin/
++-- README
+```
+
+---
+
+## ?? File Persistence
+
+Data is stored in the `data/` folder and loaded when the application starts.
+
+### File formats
+
+- `students.txt`: `studentId,name,password,securityQuestion,securityAnswer,voted`
+- `candidates.txt`: `candidateId,name,party,votes`
+- `votes.txt`: `studentId,candidateId`
+- `admin.txt`: `adminId,adminPassword`
+
+---
+
+## ?? System Requirements
+
+- Java JDK 11 or higher
+- Windows, macOS, or Linux
+- No external dependencies required
+
+---
+
+## ?? Installation & Setup
+
+1. Open a terminal and navigate to the project root:
+```bash
+cd "c:\Users\Admin\OneDrive\Desktop\Java Traingin stackly\OnlineVotingSystems"
+```
+
+2. Compile the project:
+```bash
+javac -d bin src/com/vote/Main/Main.java src/com/vote/service/*.java src/com/vote/model/*.java src/com/vote/util/*.java
+```
+
+3. Run the application:
+```bash
+java -cp bin com.vote.Main.Main
+```
+
+---
+
+## ?? How to Use
+
+### Student Workflow
+1. Choose `Student Module`
+2. Register a new account
+3. Login using student ID and password
+4. View profile or change password
+5. Cast vote from the Voting Module
+6. Check voting status
+
+### Candidate Workflow
+1. Choose `Candidate Module`
+2. Add, update, delete, display, or search candidates
+
+### Voting Workflow
+1. Login via Student Module
+2. Choose `Voting Module`
+3. Cast vote or check voting status
+
+### Admin Workflow
+1. Choose `Admin Module`
+2. Login with admin credentials
+3. View candidates, total votes, winner, and runner-up
+
+---
+
+## ?? Business Rules
+
+- Each student can vote only once
+- Voting requires student login
+- Passwords require letters and numbers and minimum 6 characters
+- Admin actions are restricted to the admin module
+- Data is saved immediately after each change
+- Election records persist across application runs
+
+---
+
+## ?? Default Credentials
+
+- Admin ID: `admin`
+- Admin Password: `admin123`
+
+---
+
+## ?? Notes
+
+- The project uses plain text files for data storage
+- No database is required
+- The system is suitable for educational purposes
+- The application can be extended with a GUI or secure password hashing
+
+---
+
+## ?? Support
+
+For questions or improvements, review the codebase and apply Java best practices.
